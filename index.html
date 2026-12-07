@@ -23,14 +23,13 @@ small{color:#5d7576}
 <body>
 <div class="box"><img src="apple-touch-icon.png" alt="Field"><div class="sp" id="sp"></div><div id="m">กำลังโหลดตารางงาน…</div></div>
 <script>
-const EXEC_URL = 'https://script.google.com/macros/s/AKfycbxJWCbndAG9XgmJhvcArPUwZjTlVno4szXGiK9dvgP_NqvNb2HMau2QsULCABC0ewnsQw/exec';
-function go(){
-  fetch(EXEC_URL + '?mode=app&t=' + Date.now(), { cache: 'no-store', credentials: 'omit' })
+(function(){
+var LOADER_URL = 'https://script.google.com/macros/s/AKfycbxJWCbndAG9XgmJhvcArPUwZjTlVno4szXGiK9dvgP_NqvNb2HMau2QsULCABC0ewnsQw/exec';
+  fetch(LOADER_URL + '?mode=app&t=' + Date.now(), { cache: 'no-store', credentials: 'omit' })
     .then(r => r.text())
     .then(h => { if (!/<html|<!doctype/i.test(h)) throw new Error(h.slice(0, 120)); document.open(); document.write(h); document.close(); })
     .catch(e => { document.getElementById('sp').style.display = 'none'; document.getElementById('m').innerHTML = 'โหลดไม่สำเร็จ ลองใหม่อีกครั้ง<br><small>' + String(e.message).replace(/</g, '&lt;') + '</small><br><button onclick="location.reload()">ลองใหม่</button>'; });
-}
-go();
+})();
 </script>
 </body>
 </html>
