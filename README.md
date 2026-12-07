@@ -1,2 +1,3 @@
-# fieldoil-calendar
-Field Oil Cooler – ตารางงาน (ตัวเปิดหน้าเว็บ)
+# Field Oil Cooler – ตารางงาน
+
+ตัวเปิดหน้าเว็บปฏิทินงาน ข้อมูลจริงอยู่ใน Google Sheet และต้องใส่รหัสผ่านก่อนดู
